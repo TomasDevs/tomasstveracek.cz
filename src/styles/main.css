@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Base */
+@import "./base/fonts.css";
+@import "./base/typography.css";
+
+/* Components */
+@import "./components/loader.css";
+@import "./components/cursor.css";
+@import "./components/menu.css";

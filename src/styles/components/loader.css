@@ -1,0 +1,11 @@
+/* Loader – full-screen overlay with greeting text animation */
+/* Needs custom CSS: GSAP controls opacity, clamp() for fluid font size */
+
+.loader {
+  @apply fixed inset-0 z-[100] flex items-center justify-center bg-black;
+}
+
+.loader__text {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  @apply text-white opacity-0;
+}

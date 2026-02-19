@@ -1,0 +1,18 @@
+/* Custom cursor – needs CSS: mix-blend-mode, pointer-events, transition on size */
+
+.cursor {
+  @apply fixed top-0 left-0 w-5 h-5 rounded-full pointer-events-none z-9999;
+  border: 1px solid #fff;
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s;
+}
+
+.cursor--hover {
+  @apply w-15 h-15;
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    @apply hidden;
+  }
+}
