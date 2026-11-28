@@ -1,5 +1,6 @@
+/* Tailwind v4's -translate-y-full uses the `translate` property, so reset that (not `transform`) */
 .menu.is-open {
-  transform: translateY(0);
+  translate: 0 0;
 }
 
 .hamburger.is-active .hamburger-line:first-child {
