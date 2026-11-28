@@ -41,6 +41,7 @@ export function initMenu() {
 
 function openMenu(menu, hamburger, links) {
   isOpen = true
+  hamburger.setAttribute("aria-expanded", "true")
   menu.classList.add('is-open')
   hamburger.classList.add('is-active')
   lenis?.stop()
@@ -58,6 +59,7 @@ function openMenu(menu, hamburger, links) {
 
 function closeMenu(menu, hamburger, links, onDone) {
   isOpen = false
+  hamburger.setAttribute("aria-expanded", "false")
   hamburger.classList.remove('is-active')
   lenis?.start()
 

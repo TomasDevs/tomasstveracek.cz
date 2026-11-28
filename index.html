@@ -80,14 +80,14 @@
         </nav>
         <span class="hidden md:block w-px h-4 bg-light/20"></span>
         <a href="{{lang.switch.href}}" data-barba-prevent hreflang="{{lang.switch.hreflang}}" class="nav-link text-light text-xs font-medium uppercase tracking-widest leading-none transition-opacity duration-300 hover:opacity-60">{{lang.switch}}</a>
-        <button class="hamburger relative w-5 h-2.5 cursor-pointer text-white md:hidden" aria-label="Menu">
+        <button class="hamburger relative w-5 h-2.5 cursor-pointer text-white md:hidden" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
           <span class="hamburger-line absolute left-0 w-full h-px bg-current transition-transform duration-300 top-0"></span>
           <span class="hamburger-line absolute left-0 w-full h-px bg-current transition-transform duration-300 bottom-0"></span>
         </button>
       </div>
     </header>
 
-    <div class="menu fixed inset-0 z-90 bg-dark -translate-y-full transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)]" role="dialog" aria-label="Menu">
+    <div id="mobile-menu" class="menu fixed inset-0 z-90 bg-dark -translate-y-full transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)]" role="dialog" aria-label="Menu">
       <nav class="flex items-center justify-center h-full" aria-label="Mobile">
         <ul class="flex flex-col items-center gap-8">
           <li><a href="#about" class="text-light text-4xl font-bold uppercase">{{nav.about}}</a></li>
@@ -112,7 +112,7 @@
           <div class="hero-content absolute top-1/2 -translate-y-1/2 right-0 left-0 px-6 sm:px-10 lg:px-16 will-change-transform">
             <div class="max-w-7xl mx-auto flex flex-col items-end">
               <p class="hero-statement text-[clamp(1.25rem,3vw,2rem)] leading-[1.4] tracking-[-0.02em] text-light/80 font-medium opacity-0">{{hero.statement}}</p>
-              <p class="hero-subtitle mt-3 uppercase text-light/50 text-sm sm:text-base tracking-[0.2em] opacity-0">{{hero.subtitle}}</p>
+              <p class="hero-subtitle mt-3 uppercase text-light/70 text-sm sm:text-base tracking-[0.2em] opacity-0">{{hero.subtitle}}</p>
             </div>
           </div>
 
@@ -396,18 +396,18 @@
                 <div class="flex flex-col gap-6">
                   <div>
                     <label for="contact-name" class="sr-only">{{contact.form.name}}</label>
-                    <input type="text" id="contact-name" name="name" placeholder="{{contact.form.name}}" required class="w-full bg-transparent border-b border-muted/30 pb-3 text-light text-sm placeholder:text-muted/50 focus:border-light focus:outline-none transition-colors duration-300" />
+                    <input type="text" id="contact-name" name="name" placeholder="{{contact.form.name}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-light focus:outline-none transition-colors duration-300" />
                   </div>
                   <div>
                     <label for="contact-email" class="sr-only">{{contact.form.email}}</label>
-                    <input type="email" id="contact-email" name="email" placeholder="{{contact.form.email}}" required class="w-full bg-transparent border-b border-muted/30 pb-3 text-light text-sm placeholder:text-muted/50 focus:border-light focus:outline-none transition-colors duration-300" />
+                    <input type="email" id="contact-email" name="email" placeholder="{{contact.form.email}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-light focus:outline-none transition-colors duration-300" />
                   </div>
                   <div>
                     <label for="contact-message" class="sr-only">{{contact.form.message}}</label>
-                    <textarea id="contact-message" name="message" rows="4" placeholder="{{contact.form.message}}" required class="w-full bg-transparent border-b border-muted/30 pb-3 text-light text-sm placeholder:text-muted/50 focus:border-light focus:outline-none transition-colors duration-300 resize-none"></textarea>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="{{contact.form.message}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-light focus:outline-none transition-colors duration-300 resize-none"></textarea>
                   </div>
-                  <p class="text-muted/50 text-xs">{{contact.form.consent}}</p>
-                  <button type="submit" class="self-end text-muted text-xs uppercase tracking-widest border border-muted/30 px-8 py-3 hover:text-light hover:border-light/40 transition-all duration-300 cursor-pointer">{{contact.form.send}}</button>
+                  <p class="text-muted text-xs">{{contact.form.consent}}</p>
+                  <button type="submit" class="self-end text-light text-xs uppercase tracking-widest border border-light/40 px-8 py-3 hover:bg-light hover:text-dark hover:border-light transition-all duration-300 cursor-pointer">{{contact.form.send}}</button>
                 </div>
               </form>
             </div>
@@ -426,7 +426,7 @@
 
   </div>
 
-  <button id="back-to-top" class="back-to-top fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full border border-muted/30 bg-dark/80 backdrop-blur-sm flex items-center justify-center text-muted hover:text-light hover:border-light/40 transition-all duration-300 cursor-pointer opacity-0 translate-y-4 pointer-events-none" aria-label="Back to top">
+  <button id="back-to-top" class="back-to-top fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full border border-light/40 bg-dark/80 backdrop-blur-sm flex items-center justify-center text-muted hover:text-light hover:border-light/40 transition-all duration-300 cursor-pointer opacity-0 translate-y-4 pointer-events-none" aria-label="Back to top">
     <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M8 14V2m0 0L2 8m6-6l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
