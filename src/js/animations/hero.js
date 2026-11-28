@@ -21,6 +21,7 @@ export function initHero() {
   const lines = document.querySelectorAll('.hero-line-inner')
   const portrait = document.querySelector('.hero-portrait')
   const intro = document.querySelector('.hero-intro')
+  const status = document.querySelector('.hero-status')
   const heroContent = document.querySelector('.hero-content')
 
   if (!hero || !marquee) return
@@ -59,6 +60,7 @@ export function initHero() {
   if (title) gsap.set(title, { opacity: 1 })
   if (portrait) gsap.set(portrait, { opacity: 0, y: 40 })
   if (intro) gsap.set(intro, { opacity: 0, y: 20 })
+  if (status) gsap.set(status, { opacity: 0, y: 12 })
 
   const tl = gsap.timeline({ delay: 0.1 })
 
@@ -87,6 +89,15 @@ export function initHero() {
       duration: 0.8,
       ease: 'power3.out',
     }, '-=0.7')
+  }
+
+  if (status) {
+    tl.to(status, {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: 'power3.out',
+    }, '-=0.5')
   }
 
   tl.to(marqueeWrap, {

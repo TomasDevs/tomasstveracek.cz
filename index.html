@@ -105,9 +105,14 @@
           <div class="hero-content relative flex-1 flex flex-col px-6 sm:px-10 lg:px-16 pt-28 sm:pt-32 lg:pt-40 pb-10 sm:pb-14 lg:pb-20 will-change-transform">
             <div class="relative max-w-7xl mx-auto w-full flex-1 flex flex-col">
 
-              <img class="hero-portrait absolute -right-4 sm:right-0 bottom-0 w-[92%] sm:w-auto h-auto sm:h-[58vh] lg:h-[72vh] lg:max-h-[680px] max-w-none sm:max-w-[70%] object-contain object-bottom opacity-0 pointer-events-none select-none" src="/src/assets/images/tomas-cutout.webp" alt="" width="1000" height="923" loading="eager" fetchpriority="high" />
+              <img class="hero-portrait absolute -right-4 sm:right-0 bottom-0 w-[92%] sm:w-auto h-auto sm:h-[58vh] lg:h-[72vh] lg:max-h-[680px] max-w-none sm:max-w-[70%] object-contain object-bottom opacity-0 select-none" src="/src/assets/images/tomas-cutout.webp" alt="" width="1000" height="923" loading="eager" fetchpriority="high" />
 
               <p class="hero-intro relative z-10 max-w-xs sm:max-w-sm text-light/70 text-sm sm:text-base leading-relaxed opacity-0">{{hero.intro}}</p>
+
+              <p class="hero-status relative z-10 mt-5 sm:mt-6 flex items-center gap-3 text-muted text-xs uppercase tracking-widest opacity-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-light animate-pulse shrink-0" aria-hidden="true"></span>
+                <span>{{hero.available}} <span aria-hidden="true">·</span> Brno <span aria-hidden="true">·</span> <span class="js-local-time font-mono tabular-nums"></span></span>
+              </p>
 
               <div class="flex-1"></div>
 
@@ -120,14 +125,14 @@
 
           <div class="hero-marquee-wrap w-full overflow-hidden border-t border-muted/20 py-5 sm:py-6 opacity-0" aria-hidden="true">
             <div class="hero-marquee flex w-max will-change-transform">
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
             </div>
           </div>
         </section>
@@ -454,7 +459,7 @@
       <footer class="py-8 px-6 border-t border-muted/20">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <span class="text-muted text-xs">&copy; <span id="current-year"></span> — {{footer.credit}}</span>
-          <span class="text-muted text-xs font-mono"><span id="contact-time"></span></span>
+          <span class="text-muted text-xs font-mono"><span id="contact-time" class="js-local-time" data-zone></span></span>
         </div>
       </footer>
     </div>

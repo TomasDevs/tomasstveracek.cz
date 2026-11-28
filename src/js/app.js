@@ -69,7 +69,7 @@ export function initPage() {
     } else {
       const loader = document.getElementById('loader')
       if (loader) loader.style.display = 'none'
-      document.querySelectorAll('.hero-marquee-wrap, .hero-title, .hero-line-inner, .hero-portrait, .hero-intro').forEach((el) => {
+      document.querySelectorAll('.hero-marquee-wrap, .hero-title, .hero-line-inner, .hero-portrait, .hero-intro, .hero-status').forEach((el) => {
         el.style.opacity = '1'
       })
     }
@@ -144,8 +144,9 @@ function initAnchors() {
   const yearEl = document.getElementById('current-year')
   if (yearEl) yearEl.textContent = new Date().getFullYear()
 
-  const timeEl = document.getElementById('contact-time')
-  if (timeEl) {
+  // Local time (Prague) in the hero status line and the footer; data-zone adds the zone suffix
+  const timeEls = document.querySelectorAll('.js-local-time')
+  if (timeEls.length) {
     const updateTime = () => {
       const now = new Date()
       const time = now.toLocaleTimeString('cs-CZ', {
@@ -157,7 +158,9 @@ function initAnchors() {
         timeZone: 'Europe/Prague',
         timeZoneName: 'short',
       }).split(' ').pop()
-      timeEl.textContent = `${time} ${zone}`
+      timeEls.forEach((el) => {
+        el.textContent = el.hasAttribute('data-zone') ? `${time} ${zone}` : time
+      })
     }
     updateTime()
     timeInterval = setInterval(updateTime, 10_000)
