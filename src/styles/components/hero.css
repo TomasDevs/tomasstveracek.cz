@@ -44,6 +44,14 @@
   transition: filter 0.6s ease;
 }
 
+/* Mobile: the name sits on the lower part of the portrait, so fade it out earlier */
+@media (max-width: 639.98px) {
+  .hero-portrait {
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+  }
+}
+
 /* Hovering the portrait brings it back to color (pointer devices only) */
 @media (hover: hover) {
   .hero-portrait:hover {
