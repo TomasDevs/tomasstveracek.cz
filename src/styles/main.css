@@ -12,6 +12,12 @@
   --color-dark: #0a0a0a;
   --color-light: #e8e4de;
   --color-muted: #8a827b; /* 5.24:1 on --color-dark (WCAG AA) */
+  --color-accent: #e07a3f; /* 6.6:1 on --color-dark; used sparingly (status dot, role, hover/focus) */
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {

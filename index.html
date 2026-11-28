@@ -110,7 +110,7 @@
               <p class="hero-intro relative z-10 max-w-sm sm:max-w-md text-light/70 text-sm sm:text-base leading-relaxed opacity-0">{{hero.intro}}</p>
 
               <p class="hero-status relative z-10 mt-5 sm:mt-6 flex items-center gap-3 text-muted text-xs uppercase tracking-widest opacity-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-light animate-pulse shrink-0" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shrink-0" aria-hidden="true"></span>
                 <span>{{hero.available}} <span aria-hidden="true">·</span> <span class="js-local-time font-mono tabular-nums"></span></span>
               </p>
 
@@ -171,7 +171,7 @@
               <li class="project-item relative border-t border-muted/20" data-project="01">
                 <a href="/projects/alfa/" class="project-link flex items-center justify-between transition-opacity duration-300 py-8 md:py-12 xl:py-20">
                   <div class="flex items-baseline gap-6">
-                    <span class="text-muted text-xs font-mono">01</span>
+                    <span class="project-index text-muted text-xs font-mono transition-colors duration-300">01</span>
                     <h3 class="project-title text-[clamp(2rem,5vw,4.5rem)] leading-[1.1] tracking-[-0.03em] text-light font-bold uppercase">Projekt Alpha</h3>
                   </div>
                   <span class="project-category text-muted text-xs uppercase tracking-widest hidden md:block">Web Design</span>
@@ -180,7 +180,7 @@
               <li class="project-item relative border-t border-muted/20" data-project="02">
                 <a href="#" class="project-link flex items-center justify-between transition-opacity duration-300 py-8 md:py-12 xl:py-20">
                   <div class="flex items-baseline gap-6">
-                    <span class="text-muted text-xs font-mono">02</span>
+                    <span class="project-index text-muted text-xs font-mono transition-colors duration-300">02</span>
                     <h3 class="project-title text-[clamp(2rem,5vw,4.5rem)] leading-[1.1] tracking-[-0.03em] text-light font-bold uppercase">Projekt Beta</h3>
                   </div>
                   <span class="project-category text-muted text-xs uppercase tracking-widest hidden md:block">Branding</span>
@@ -189,7 +189,7 @@
               <li class="project-item relative border-t border-muted/20" data-project="03">
                 <a href="#" class="project-link flex items-center justify-between transition-opacity duration-300 py-8 md:py-12 xl:py-20">
                   <div class="flex items-baseline gap-6">
-                    <span class="text-muted text-xs font-mono">03</span>
+                    <span class="project-index text-muted text-xs font-mono transition-colors duration-300">03</span>
                     <h3 class="project-title text-[clamp(2rem,5vw,4.5rem)] leading-[1.1] tracking-[-0.03em] text-light font-bold uppercase">Projekt Gamma</h3>
                   </div>
                   <span class="project-category text-muted text-xs uppercase tracking-widest hidden md:block">Development</span>
@@ -198,7 +198,7 @@
               <li class="project-item relative border-t border-b border-muted/20" data-project="04">
                 <a href="#" class="project-link flex items-center justify-between transition-opacity duration-300 py-8 md:py-12 xl:py-20">
                   <div class="flex items-baseline gap-6">
-                    <span class="text-muted text-xs font-mono">04</span>
+                    <span class="project-index text-muted text-xs font-mono transition-colors duration-300">04</span>
                     <h3 class="project-title text-[clamp(2rem,5vw,4.5rem)] leading-[1.1] tracking-[-0.03em] text-light font-bold uppercase">Projekt Delta</h3>
                   </div>
                   <span class="project-category text-muted text-xs uppercase tracking-widest hidden md:block">E-commerce</span>
@@ -422,7 +422,7 @@
             <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-14 xl:gap-24">
               <div class="contact-content lg:col-span-7">
                 <p class="contact-heading text-[clamp(2rem,5vw,4rem)] leading-[1.15] tracking-[-0.03em] text-light font-medium">{{contact.statement}}</p>
-                <a href="mailto:stveracek.work@gmail.com" class="contact-email text-[clamp(1.125rem,3vw,2.25rem)] leading-[1.15] tracking-[-0.03em] text-light font-medium inline-block mt-4 sm:mt-6 underline underline-offset-8 decoration-light decoration-1 hover:decoration-transparent transition-all duration-300">stveracek.work@gmail.com</a>
+                <a href="mailto:stveracek.work@gmail.com" class="contact-email text-[clamp(1.125rem,3vw,2.25rem)] leading-[1.15] tracking-[-0.03em] text-light font-medium inline-block mt-4 sm:mt-6 underline underline-offset-8 decoration-light decoration-1 hover:decoration-accent transition-all duration-300">stveracek.work@gmail.com</a>
 
                 <ul class="flex flex-wrap gap-8 mt-12" role="list">
                   <li><a href="https://www.linkedin.com/in/tomas-stveracek/" target="_blank" rel="noopener noreferrer" class="text-muted text-xs uppercase tracking-widest underline underline-offset-4 decoration-muted/40 decoration-1 hover:text-light hover:decoration-transparent transition-all duration-300">LinkedIn</a></li>
@@ -436,15 +436,15 @@
                 <div class="flex flex-col gap-6">
                   <div>
                     <label for="contact-name" class="sr-only">{{contact.form.name}}</label>
-                    <input type="text" id="contact-name" name="name" placeholder="{{contact.form.name}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-light focus:outline-none transition-colors duration-300" />
+                    <input type="text" id="contact-name" name="name" placeholder="{{contact.form.name}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-accent focus:outline-none transition-colors duration-300" />
                   </div>
                   <div>
                     <label for="contact-email" class="sr-only">{{contact.form.email}}</label>
-                    <input type="email" id="contact-email" name="email" placeholder="{{contact.form.email}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-light focus:outline-none transition-colors duration-300" />
+                    <input type="email" id="contact-email" name="email" placeholder="{{contact.form.email}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-accent focus:outline-none transition-colors duration-300" />
                   </div>
                   <div>
                     <label for="contact-message" class="sr-only">{{contact.form.message}}</label>
-                    <textarea id="contact-message" name="message" rows="4" placeholder="{{contact.form.message}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-light focus:outline-none transition-colors duration-300 resize-none"></textarea>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="{{contact.form.message}}" required class="w-full bg-transparent border-b border-light/40 pb-3 text-light text-sm placeholder:text-muted focus:border-accent focus:outline-none transition-colors duration-300 resize-none"></textarea>
                   </div>
                   <p class="text-muted text-xs">{{contact.form.consent}}</p>
                   <button type="submit" class="self-end text-light text-xs uppercase tracking-widest border border-light/40 px-8 py-3 hover:bg-light hover:text-dark hover:border-light transition-all duration-300 cursor-pointer">{{contact.form.send}}</button>

@@ -9,3 +9,7 @@
 .projects-list:hover .project-item:not(:hover) .project-link {
   opacity: 0.4;
 }
+
+.project-item:hover .project-index {
+  color: var(--color-accent);
+}
