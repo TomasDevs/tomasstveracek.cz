@@ -9,6 +9,7 @@ import { initProjects } from './animations/projects.js'
 import { initAbout } from './animations/about.js'
 import { initContact } from './animations/contact.js'
 import { initTech } from './animations/tech.js'
+import { initReveal } from './animations/reveal.js'
 import { initHeader } from './components/header.js'
 import { initProjectDetail } from './animations/project-detail.js'
 
@@ -63,6 +64,7 @@ export function initPage() {
     initHeader()
     if (!prefersReducedMotion) {
       initAbout()
+      initReveal()
       initTech()
       initContact()
       initLoader(initHero)
