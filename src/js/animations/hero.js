@@ -29,15 +29,18 @@ export function initHero() {
   const itemWidth = texts[0].offsetWidth
   let xPos = -itemWidth
   const baseSpeed = 1.2
-  let currentSpeed = baseSpeed
+  // -1 = left, 1 = right. Scrolling down flips to right, scrolling up to left,
+  // and the marquee keeps that direction after the scroll stops.
+  let direction = 1
+  let currentSpeed = baseSpeed * direction
   const lerpFactor = 0.04
 
   marqueeTick = () => {
-    let targetSpeed = baseSpeed
+    const velocity = lenis ? lenis.velocity : 0
+    if (Math.abs(velocity) > 0.5) direction = velocity > 0 ? 1 : -1
 
-    if (lenis && Math.abs(lenis.velocity) > 0.5) {
-      targetSpeed = -lenis.velocity * 0.5
-    }
+    // Idle speed in the current direction, boosted by scroll velocity
+    const targetSpeed = baseSpeed * direction + velocity * 0.5
 
     currentSpeed += (targetSpeed - currentSpeed) * lerpFactor
     xPos += currentSpeed
