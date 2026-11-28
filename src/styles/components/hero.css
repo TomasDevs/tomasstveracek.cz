@@ -19,15 +19,20 @@
   will-change: transform;
 }
 
+/* One repetition of the ticker: items separated by dots, same gap after the last dot */
 .hero-marquee-text {
+  --marquee-gap: clamp(1.5rem, 3vw, 3rem);
+  display: flex;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
   line-height: 1;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding-right: 0.45em; /* matches a tracked space so the "·" rhythm stays even across items */
-  color: var(--color-muted);
+  color: color-mix(in srgb, var(--color-light) 75%, transparent);
 }
 
 /* Cut-out portrait: monochrome so it sits in the palette, fades out at the crop edge */
