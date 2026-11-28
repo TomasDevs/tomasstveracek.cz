@@ -1,0 +1,11 @@
+.project-title {
+  transition: color 0.4s, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.project-item:hover .project-title {
+  transform: translateX(1rem);
+}
+
+.projects-list:hover .project-item:not(:hover) .project-link {
+  opacity: 0.4;
+}

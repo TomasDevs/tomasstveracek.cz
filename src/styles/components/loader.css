@@ -1,11 +1,12 @@
-/* Loader – full-screen overlay with greeting text animation */
-/* Needs custom CSS: GSAP controls opacity, clamp() for fluid font size */
-
 .loader {
-  @apply fixed inset-0 z-[100] flex items-center justify-center bg-black;
+  clip-path: inset(0 0 0 0);
 }
 
-.loader__text {
-  font-size: clamp(1.5rem, 4vw, 3rem);
-  @apply text-white opacity-0;
+.loader-words {
+  width: clamp(16rem, 80vw, 60rem);
+  height: clamp(3rem, 16vw, 11rem);
+}
+
+.loader-text {
+  font-family: 'SpaceGrotesk', system-ui, sans-serif;
 }

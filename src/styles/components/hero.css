@@ -1,0 +1,10 @@
+.hero-marquee-text {
+  font-size: clamp(4rem, 16vw, 14rem);
+  line-height: 1;
+  font-family: 'SpaceGrotesk', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  padding-right: clamp(1.5rem, 4vw, 3rem);
+  color: var(--color-light);
+  text-transform: uppercase;
+}

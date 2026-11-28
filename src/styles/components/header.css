@@ -1,0 +1,30 @@
+.header.is-blended {
+  mix-blend-mode: difference;
+}
+
+.logo-short,
+.logo-full {
+  display: inline-block;
+  transition: opacity 0.3s, transform 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.logo-full {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(-0.5rem);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.logo:hover .logo-short,
+.logo:focus-visible .logo-short {
+  opacity: 0;
+  transform: translateX(0.5rem);
+}
+
+.logo:hover .logo-full,
+.logo:focus-visible .logo-full {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
