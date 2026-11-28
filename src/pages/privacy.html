@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{privacy.meta.description}}" />
+  <title>{{privacy.meta.title}}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{privacy.meta.title}}" />
+  <meta property="og:locale" content="{{locale}}" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="/src/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/src/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="bg-dark text-light">
+
+  <div class="cursor fixed top-0 left-0 w-5 h-5 rounded-full border border-light mix-blend-difference transition-[mix-blend-mode,border-color] duration-300 pointer-events-none z-9999 flex items-center justify-center" aria-hidden="true">
+    <div class="cursor-arrow-wrap absolute inset-0 overflow-hidden opacity-0 flex items-center justify-center">
+      <svg class="cursor-arrow" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20h30m0 0l-7-7m7 7l-7 7" stroke="var(--color-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div data-barba="wrapper">
+
+    <header class="header is-blended fixed top-0 left-0 w-full z-91 flex items-center justify-between px-6 py-4">
+      <a href="/" class="logo text-light text-sm font-bold uppercase tracking-widest">
+        <span class="logo-short">TS</span>
+        <span class="logo-full">Tomáš Štveráček</span>
+      </a>
+      <div class="flex items-center gap-6">
+        <nav class="hidden md:block" aria-label="Main">
+          <ul class="flex items-center gap-8">
+            <li><a href="/#about" class="nav-link text-light text-xs uppercase tracking-widest transition-opacity duration-300 hover:opacity-60">{{nav.about}}</a></li>
+            <li><a href="/#projects" class="nav-link text-light text-xs uppercase tracking-widest transition-opacity duration-300 hover:opacity-60">{{nav.projects}}</a></li>
+            <li><a href="/#contact" class="nav-link text-light text-xs uppercase tracking-widest transition-opacity duration-300 hover:opacity-60">{{nav.contact}}</a></li>
+          </ul>
+        </nav>
+        <span class="hidden md:block w-px h-4 bg-light/20"></span>
+        <a href="{{lang.switch.href}}" data-barba-prevent hreflang="{{lang.switch.hreflang}}" class="nav-link text-light text-xs font-medium uppercase tracking-widest leading-none transition-opacity duration-300 hover:opacity-60">{{lang.switch}}</a>
+        <button class="hamburger relative w-5 h-2.5 cursor-pointer text-white md:hidden" aria-label="Menu">
+          <span class="hamburger-line absolute left-0 w-full h-px bg-current transition-transform duration-300 top-0"></span>
+          <span class="hamburger-line absolute left-0 w-full h-px bg-current transition-transform duration-300 bottom-0"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu fixed inset-0 z-90 bg-dark -translate-y-full transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)]" role="dialog" aria-label="Menu">
+      <nav class="flex items-center justify-center h-full" aria-label="Mobile">
+        <ul class="flex flex-col items-center gap-8">
+          <li><a href="/#about" class="text-light text-4xl font-bold uppercase">{{nav.about}}</a></li>
+          <li><a href="/#projects" class="text-light text-4xl font-bold uppercase">{{nav.projects}}</a></li>
+          <li><a href="/#contact" class="text-light text-4xl font-bold uppercase">{{nav.contact}}</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div data-barba="container" data-barba-namespace="privacy">
+      <main>
+
+        <section class="pt-32 sm:pt-40 lg:pt-48 pb-16 sm:pb-24 lg:pb-32 px-6">
+          <div class="max-w-3xl mx-auto">
+
+            <a href="/" class="inline-flex items-center gap-2 text-muted text-xs uppercase tracking-widest mb-12 hover:text-light transition-colors duration-300">
+              <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {{privacy.back}}
+            </a>
+
+            <h1 class="text-light text-2xl sm:text-3xl font-bold uppercase tracking-wide mb-8">{{privacy.heading}}</h1>
+
+            <div class="flex flex-col gap-10 text-light/70 text-sm leading-relaxed">
+
+              <p>{{privacy.intro}}</p>
+
+              <!-- Správce údajů -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.controller.heading}}</h2>
+                <p>{{privacy.controller.text}}</p>
+                <p class="mt-2">
+                  <a href="mailto:stveracek.work@gmail.com" class="underline underline-offset-4 decoration-muted/40 hover:decoration-transparent transition-colors duration-300">stveracek.work@gmail.com</a>
+                </p>
+              </div>
+
+              <!-- Rozsah -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.scope.heading}}</h2>
+                <p>{{privacy.scope.text}}</p>
+                <ul class="mt-3 flex flex-col gap-1.5 list-none">
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.scope.item1}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.scope.item2}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.scope.item3}}
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Účel -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.purpose.heading}}</h2>
+                <p>{{privacy.purpose.text}}</p>
+              </div>
+
+              <!-- Právní základ -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.legal.heading}}</h2>
+                <p>{{privacy.legal.text}}</p>
+              </div>
+
+              <!-- Doba uchovávání -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.retention.heading}}</h2>
+                <p>{{privacy.retention.text}}</p>
+              </div>
+
+              <!-- Práva -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.rights.heading}}</h2>
+                <p>{{privacy.rights.text}}</p>
+                <ul class="mt-3 flex flex-col gap-1.5 list-none">
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.rights.item1}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.rights.item2}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.rights.item3}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.rights.item4}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.rights.item5}}
+                  </li>
+                  <li class="flex items-baseline gap-2">
+                    <span class="text-muted text-[10px]">&#9642;</span>
+                    {{privacy.rights.item6}}
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Zabezpečení -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.security.heading}}</h2>
+                <p>{{privacy.security.text}}</p>
+              </div>
+
+              <!-- Třetí strany -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.thirdparty.heading}}</h2>
+                <p>{{privacy.thirdparty.text}}</p>
+              </div>
+
+              <!-- Aktualizace -->
+              <div>
+                <h2 class="text-light text-xs uppercase tracking-[0.2em] mb-3">{{privacy.update.heading}}</h2>
+                <p>{{privacy.update.text}}</p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="py-8 px-6 border-t border-muted/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <span class="text-muted text-xs">&copy; <span id="current-year"></span> — {{footer.credit}}</span>
+          <span class="text-muted text-xs font-mono"><span id="contact-time"></span></span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <button id="back-to-top" class="back-to-top fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full border border-muted/30 bg-dark/80 backdrop-blur-sm flex items-center justify-center text-muted hover:text-light hover:border-light/40 transition-all duration-300 cursor-pointer opacity-0 translate-y-4 pointer-events-none" aria-label="Back to top">
+    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 14V2m0 0L2 8m6-6l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+</body>
+</html>

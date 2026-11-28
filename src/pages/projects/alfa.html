@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{project.alfa.description}}" />
+  <title>{{project.alfa.meta.title}}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{project.alfa.meta.title}}" />
+  <meta property="og:locale" content="{{locale}}" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="/src/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/src/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="bg-dark text-light">
+
+  <div class="cursor fixed top-0 left-0 w-5 h-5 rounded-full border border-light mix-blend-difference transition-[mix-blend-mode,border-color] duration-300 pointer-events-none z-9999 flex items-center justify-center" aria-hidden="true">
+    <div class="cursor-arrow-wrap absolute inset-0 overflow-hidden opacity-0 flex items-center justify-center">
+      <svg class="cursor-arrow" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20h30m0 0l-7-7m7 7l-7 7" stroke="var(--color-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div data-barba="wrapper">
+
+    <header class="header is-blended fixed top-0 left-0 w-full z-91 flex items-center justify-between px-6 py-4">
+      <a href="/" class="logo text-light text-sm font-bold uppercase tracking-widest">
+        <span class="logo-short">TS</span>
+        <span class="logo-full">Tomáš Štveráček</span>
+      </a>
+      <div class="flex items-center gap-6">
+        <nav class="hidden md:block" aria-label="Main">
+          <ul class="flex items-center gap-8">
+            <li><a href="/#about" class="nav-link text-light text-xs uppercase tracking-widest transition-opacity duration-300 hover:opacity-60">{{nav.about}}</a></li>
+            <li><a href="/#projects" class="nav-link text-light text-xs uppercase tracking-widest transition-opacity duration-300 hover:opacity-60">{{nav.projects}}</a></li>
+            <li><a href="/#contact" class="nav-link text-light text-xs uppercase tracking-widest transition-opacity duration-300 hover:opacity-60">{{nav.contact}}</a></li>
+          </ul>
+        </nav>
+        <span class="hidden md:block w-px h-4 bg-light/20"></span>
+        <a href="{{lang.switch.href}}" data-barba-prevent hreflang="{{lang.switch.hreflang}}" class="nav-link text-light text-xs font-medium uppercase tracking-widest leading-none transition-opacity duration-300 hover:opacity-60">{{lang.switch}}</a>
+        <button class="hamburger relative w-5 h-2.5 cursor-pointer text-white md:hidden" aria-label="Menu">
+          <span class="hamburger-line absolute left-0 w-full h-px bg-current transition-transform duration-300 top-0"></span>
+          <span class="hamburger-line absolute left-0 w-full h-px bg-current transition-transform duration-300 bottom-0"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu fixed inset-0 z-90 bg-dark -translate-y-full transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)]" role="dialog" aria-label="Menu">
+      <nav class="flex items-center justify-center h-full" aria-label="Mobile">
+        <ul class="flex flex-col items-center gap-8">
+          <li><a href="/#about" class="text-light text-4xl font-bold uppercase">{{nav.about}}</a></li>
+          <li><a href="/#projects" class="text-light text-4xl font-bold uppercase">{{nav.projects}}</a></li>
+          <li><a href="/#contact" class="text-light text-4xl font-bold uppercase">{{nav.contact}}</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div data-barba="container" data-barba-namespace="project">
+      <main>
+
+        <!-- Hero -->
+        <section class="pt-32 sm:pt-40 lg:pt-48 pb-16 sm:pb-24 px-6">
+          <div class="max-w-7xl mx-auto">
+            <a href="/#projects" class="inline-flex items-center gap-2 text-muted text-xs uppercase tracking-widest mb-12 hover:text-light transition-colors duration-300">
+              <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {{project.back}}
+            </a>
+            <h1 class="project-detail-title text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] tracking-[-0.03em] text-light font-bold uppercase mb-16">{{project.alfa.title}}</h1>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-12 max-w-2xl">
+              <div>
+                <span class="text-muted text-xs uppercase tracking-widest block mb-2">{{project.role.label}}</span>
+                <span class="text-light text-sm">{{project.alfa.role}}</span>
+              </div>
+              <div>
+                <span class="text-muted text-xs uppercase tracking-widest block mb-2">{{project.year.label}}</span>
+                <span class="text-light text-sm">{{project.alfa.year}}</span>
+              </div>
+              <div>
+                <span class="text-muted text-xs uppercase tracking-widest block mb-2">{{project.website.label}}</span>
+                <a href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-light text-sm underline underline-offset-4 decoration-muted/40 hover:decoration-transparent transition-colors duration-300">{{project.alfa.live}} <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none"><path d="M4 1h9v9m0-9L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="pb-16 sm:pb-24 lg:pb-32 px-6">
+          <div class="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
+
+            <!-- Full-width hero image -->
+            <div class="project-gallery-item overflow-hidden will-change-transform">
+              <img class="project-gallery-img w-full aspect-video object-cover will-change-transform" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&h=800&fit=crop&q=80" alt="{{project.alfa.title}}" loading="eager" />
+            </div>
+
+            <!-- 2-col grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+              <div class="project-gallery-item overflow-hidden will-change-transform">
+                <img class="project-gallery-img w-full aspect-[4/3] object-cover will-change-transform" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700&h=525&fit=crop&q=80" alt="" loading="lazy" />
+              </div>
+              <div class="project-gallery-item overflow-hidden will-change-transform">
+                <img class="project-gallery-img w-full aspect-[4/3] object-cover will-change-transform" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&h=525&fit=crop&q=80" alt="" loading="lazy" />
+              </div>
+            </div>
+
+            <!-- Full-width image -->
+            <div class="project-gallery-item overflow-hidden will-change-transform">
+              <img class="project-gallery-img w-full aspect-video object-cover will-change-transform" src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=1400&h=800&fit=crop&q=80" alt="" loading="lazy" />
+            </div>
+
+            <!-- 2-col grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+              <div class="project-gallery-item overflow-hidden will-change-transform">
+                <img class="project-gallery-img w-full aspect-[4/3] object-cover will-change-transform" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=525&fit=crop&q=80" alt="" loading="lazy" />
+              </div>
+              <div class="project-gallery-item overflow-hidden will-change-transform">
+                <img class="project-gallery-img w-full aspect-[4/3] object-cover will-change-transform" src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=700&h=525&fit=crop&q=80" alt="" loading="lazy" />
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Next project -->
+        <section class="py-24 sm:py-32 lg:py-48 px-6 border-t border-muted/20">
+          <div class="max-w-7xl mx-auto">
+            <span class="text-muted text-xs uppercase tracking-[0.2em] block mb-8">{{project.next}}</span>
+            <a href="/projects/beta/" class="project-next-link group inline-flex items-center gap-6">
+              <span class="project-detail-title text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] tracking-[-0.03em] text-light font-bold uppercase group-hover:opacity-60 transition-opacity duration-300">{{project.alfa.next.title}}</span>
+              <svg class="w-8 h-8 text-muted group-hover:text-light group-hover:translate-x-2 transition-all duration-300" viewBox="0 0 32 32" fill="none"><path d="M6 16h20m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="py-8 px-6 border-t border-muted/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <span class="text-muted text-xs">&copy; <span id="current-year"></span> — {{footer.credit}}</span>
+          <span class="text-muted text-xs font-mono"><span id="contact-time"></span></span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <button id="back-to-top" class="back-to-top fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full border border-muted/30 bg-dark/80 backdrop-blur-sm flex items-center justify-center text-muted hover:text-light hover:border-light/40 transition-all duration-300 cursor-pointer opacity-0 translate-y-4 pointer-events-none" aria-label="Back to top">
+    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 14V2m0 0L2 8m6-6l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+</body>
+</html>
