@@ -17,9 +17,10 @@ export function initHero() {
 
   const hero = document.getElementById('hero')
   const marquee = document.querySelector('.hero-marquee')
-  const photo = document.querySelector('.hero-photo')
-  const statement = document.querySelector('.hero-statement')
-  const subtitle = document.querySelector('.hero-subtitle')
+  const title = document.querySelector('.hero-title')
+  const lines = document.querySelectorAll('.hero-line-inner')
+  const portrait = document.querySelector('.hero-portrait')
+  const intro = document.querySelector('.hero-intro')
   const heroContent = document.querySelector('.hero-content')
 
   if (!hero || !marquee) return
@@ -51,12 +52,53 @@ export function initHero() {
   // Guard: a 0 width would make the modulo below NaN
   if (itemWidth) gsap.ticker.add(marqueeTick)
 
-  if (photo) {
-    gsap.set(photo, { scale: 1.2, opacity: 0 })
+  const marqueeWrap = document.querySelector('.hero-marquee-wrap')
 
-    gsap.to(photo, {
-      scale: 1,
-      yPercent: -15,
+  // Title lines start below their clipped wrappers, then slide up one after another
+  if (lines.length) gsap.set(lines, { yPercent: 110 })
+  if (title) gsap.set(title, { opacity: 1 })
+  if (portrait) gsap.set(portrait, { opacity: 0, y: 40 })
+  if (intro) gsap.set(intro, { opacity: 0, y: 20 })
+
+  const tl = gsap.timeline({ delay: 0.1 })
+
+  if (lines.length) {
+    tl.to(lines, {
+      yPercent: 0,
+      duration: 1.1,
+      stagger: 0.12,
+      ease: 'power4.out',
+    })
+  }
+
+  if (portrait) {
+    tl.to(portrait, {
+      opacity: 1,
+      y: 0,
+      duration: 1.3,
+      ease: 'power3.out',
+    }, 0.2)
+  }
+
+  if (intro) {
+    tl.to(intro, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+    }, '-=0.7')
+  }
+
+  tl.to(marqueeWrap, {
+    opacity: 1,
+    duration: 0.8,
+    ease: 'power2.out',
+  }, '-=0.5')
+
+  // Portrait drifts slower than the text on scroll (hero-content moves -30%)
+  if (portrait) {
+    gsap.to(portrait, {
+      yPercent: 12,
       ease: 'none',
       scrollTrigger: {
         trigger: hero,
@@ -65,44 +107,6 @@ export function initHero() {
         scrub: true,
       },
     })
-  }
-
-  const marqueeWrap = document.querySelector('.hero-marquee-wrap')
-  if (statement) gsap.set(statement, { y: '1.5rem', opacity: 0 })
-  if (subtitle) gsap.set(subtitle, { y: '1.5rem', opacity: 0 })
-
-  const tl = gsap.timeline({ delay: 0.1 })
-
-  if (photo) {
-    tl.to(photo, {
-      opacity: 1,
-      duration: 1.5,
-      ease: 'power2.out',
-    })
-  }
-
-  tl.to(marqueeWrap, {
-    opacity: 1,
-    duration: 1,
-    ease: 'power2.out',
-  }, photo ? 0.3 : 0)
-
-  if (statement) {
-    tl.to(statement, {
-      y: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: 'power3.out',
-    }, '-=0.4')
-  }
-
-  if (subtitle) {
-    tl.to(subtitle, {
-      y: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: 'power3.out',
-    }, '-=0.5')
   }
 
   if (heroContent) {

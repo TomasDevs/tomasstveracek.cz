@@ -1,10 +1,39 @@
-.hero-marquee-text {
-  font-size: clamp(4rem, 16vw, 14rem);
-  line-height: 1;
+.hero-title {
   font-family: 'SpaceGrotesk', system-ui, sans-serif;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  padding-right: clamp(1.5rem, 4vw, 3rem);
-  color: var(--color-light);
+  font-size: clamp(3.25rem, 13.5vw, 13rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
+  color: var(--color-light);
+}
+
+/* Each line is clipped so it can slide up into view */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em; /* room for descenders (Š, Č háčky are above, but keep baseline safe) */
+}
+
+.hero-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+.hero-marquee-text {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-right: clamp(2rem, 4vw, 4rem);
+  color: var(--color-muted);
+}
+
+/* Cut-out portrait: monochrome so it sits in the palette, fades out at the crop edge */
+.hero-portrait {
+  filter: grayscale(1) contrast(1.05) brightness(0.95);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  will-change: transform, opacity;
 }

@@ -100,32 +100,34 @@
     <div data-barba="container" data-barba-namespace="home">
       <main>
 
-        <section id="hero" class="relative min-h-screen w-full overflow-hidden">
+        <section id="hero" class="relative min-h-svh w-full overflow-hidden flex flex-col">
 
-          <div class="hero-photo-wrap absolute inset-0 overflow-hidden will-change-transform">
-            <img class="hero-photo absolute inset-0 w-full h-full object-cover opacity-0 will-change-transform" src="/src/assets/images/hero-image.avif" alt="" loading="eager" />
-            <div class="absolute inset-0 bg-dark/60"></div>
-          </div>
+          <div class="hero-content relative flex-1 flex flex-col px-6 sm:px-10 lg:px-16 pt-28 sm:pt-32 lg:pt-40 pb-10 sm:pb-14 lg:pb-20 will-change-transform">
+            <div class="relative max-w-7xl mx-auto w-full flex-1 flex flex-col">
 
-          <h1 class="sr-only">Tomáš Štveráček</h1>
+              <img class="hero-portrait absolute -right-4 sm:right-0 bottom-0 w-[92%] sm:w-auto h-auto sm:h-[58vh] lg:h-[72vh] lg:max-h-[680px] max-w-none sm:max-w-[70%] object-contain object-bottom opacity-0 pointer-events-none select-none" src="/src/assets/images/tomas-cutout.webp" alt="" width="1000" height="923" loading="eager" fetchpriority="high" />
 
-          <div class="hero-content absolute top-1/2 -translate-y-1/2 right-0 left-0 px-6 sm:px-10 lg:px-16 will-change-transform">
-            <div class="max-w-7xl mx-auto flex flex-col items-end">
-              <p class="hero-statement text-[clamp(1.25rem,3vw,2rem)] leading-[1.4] tracking-[-0.02em] text-light/80 font-medium opacity-0">{{hero.statement}}</p>
-              <p class="hero-subtitle mt-3 uppercase text-light/70 text-sm sm:text-base tracking-[0.2em] opacity-0">{{hero.subtitle}}</p>
+              <p class="hero-intro relative z-10 max-w-xs sm:max-w-sm text-light/70 text-sm sm:text-base leading-relaxed opacity-0">{{hero.intro}}</p>
+
+              <div class="flex-1"></div>
+
+              <h1 class="hero-title relative z-10 opacity-0">
+                <span class="hero-line"><span class="hero-line-inner">Tomáš</span></span>
+                <span class="hero-line"><span class="hero-line-inner">Štveráček</span></span>
+              </h1>
             </div>
           </div>
 
-          <div class="hero-marquee-wrap absolute bottom-10 sm:bottom-12 lg:bottom-16 left-0 w-full overflow-hidden opacity-0" aria-hidden="true">
+          <div class="hero-marquee-wrap w-full overflow-hidden border-t border-muted/20 py-5 sm:py-6 opacity-0" aria-hidden="true">
             <div class="hero-marquee flex w-max will-change-transform">
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
-              <span class="hero-marquee-text font-medium">Tomáš Štveráček —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.statement}} — {{hero.subtitle}} —</span>
             </div>
           </div>
         </section>

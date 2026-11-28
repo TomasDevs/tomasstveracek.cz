@@ -69,7 +69,7 @@ export function initPage() {
     } else {
       const loader = document.getElementById('loader')
       if (loader) loader.style.display = 'none'
-      document.querySelectorAll('.hero-marquee-wrap, .hero-photo, .hero-statement, .hero-subtitle').forEach((el) => {
+      document.querySelectorAll('.hero-marquee-wrap, .hero-title, .hero-line-inner, .hero-portrait, .hero-intro').forEach((el) => {
         el.style.opacity = '1'
       })
     }
