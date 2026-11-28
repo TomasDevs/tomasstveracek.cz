@@ -99,7 +99,7 @@ export function initAbout() {
     })
 
     gsap.to(mobileWrap, {
-      yPercent: 60,
+      yPercent: 12,
       ease: 'none',
       scrollTrigger: {
         trigger: section,

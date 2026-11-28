@@ -135,13 +135,13 @@
         <section id="about" class="relative py-16 sm:py-24 lg:py-32 px-6 overflow-hidden">
           <div class="max-w-7xl mx-auto relative">
 
-            <div class="about-photo-mobile absolute bottom-0 right-0 w-2/5 overflow-hidden pointer-events-none lg:hidden will-change-transform">
-              <img class="about-photo w-full aspect-3/4 object-cover will-change-transform" src="/src/assets/images/tomas-stveracek.avif" alt="Tomáš Štveráček" loading="lazy" />
-            </div>
-
             <div class="relative lg:hidden">
               <h2 class="text-muted text-xs uppercase tracking-[0.2em] mb-10">{{about.heading}}</h2>
-              <p class="about-statement text-[clamp(2rem,5vw,4rem)] leading-[1.15] tracking-[-0.03em] text-white font-medium mix-blend-difference">{{about.statement}}</p>
+              <p class="about-statement text-[clamp(2rem,5vw,4rem)] leading-[1.15] tracking-[-0.03em] text-light font-medium">{{about.statement}}</p>
+            </div>
+
+            <div class="about-photo-mobile mt-12 w-3/5 sm:w-2/5 ml-auto overflow-hidden lg:hidden will-change-transform">
+              <img class="about-photo w-full aspect-3/4 object-cover will-change-transform" src="/src/assets/images/tomas-stveracek.avif" alt="Tomáš Štveráček" loading="lazy" />
             </div>
 
             <div class="hidden lg:grid lg:grid-cols-12 lg:gap-14 xl:gap-24 lg:items-stretch">
