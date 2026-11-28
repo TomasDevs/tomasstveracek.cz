@@ -442,6 +442,35 @@
           </div>
         </section>
 
+        <section id="process" class="py-16 sm:py-24 lg:py-32 px-6">
+          <div class="max-w-7xl mx-auto">
+            <h2 class="reveal text-muted text-xs uppercase tracking-[0.2em] mb-16">{{process.heading}}</h2>
+            <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12 border-t border-muted/20 pt-10 lg:pt-12" role="list">
+              <li class="process-step flex flex-col gap-4">
+                <span class="text-muted text-xs font-mono">01</span>
+                <h3 class="text-xl sm:text-2xl leading-[1.1] tracking-[-0.02em] text-light font-medium">{{process.1.title}}</h3>
+                <p class="text-light/70 text-sm leading-relaxed">{{process.1.text}}</p>
+              </li>
+              <li class="process-step flex flex-col gap-4">
+                <span class="text-muted text-xs font-mono">02</span>
+                <h3 class="text-xl sm:text-2xl leading-[1.1] tracking-[-0.02em] text-light font-medium">{{process.2.title}}</h3>
+                <p class="text-light/70 text-sm leading-relaxed">{{process.2.text}}</p>
+              </li>
+              <li class="process-step flex flex-col gap-4">
+                <span class="text-muted text-xs font-mono">03</span>
+                <h3 class="text-xl sm:text-2xl leading-[1.1] tracking-[-0.02em] text-light font-medium">{{process.3.title}}</h3>
+                <p class="text-light/70 text-sm leading-relaxed">{{process.3.text}}</p>
+              </li>
+              <li class="process-step flex flex-col gap-4">
+                <span class="text-muted text-xs font-mono">04</span>
+                <h3 class="text-xl sm:text-2xl leading-[1.1] tracking-[-0.02em] text-light font-medium">{{process.4.title}}</h3>
+                <p class="text-light/70 text-sm leading-relaxed">{{process.4.text}}</p>
+              </li>
+            </ol>
+            <a href="#contact" class="process-cta inline-block mt-14 lg:mt-20 text-light text-xs uppercase tracking-widest border border-light/40 px-8 py-3 hover:bg-light hover:text-dark hover:border-light transition-all duration-300">{{process.cta}}</a>
+          </div>
+        </section>
+
         <section id="contact" class="py-24 sm:py-32 lg:py-48 px-6">
           <div class="max-w-7xl mx-auto">
             <h2 class="text-muted text-xs uppercase tracking-[0.2em] mb-16">{{contact.heading}}</h2>
