@@ -114,9 +114,10 @@
                 <span>{{hero.available}} <span aria-hidden="true">·</span> <span class="js-local-time font-mono tabular-nums"></span></span>
               </p>
 
-              <div class="flex-1"></div>
+              <div class="flex-1 order-1 lg:order-none"></div>
 
-              <h1 class="hero-title relative z-10 opacity-0">
+              <p class="hero-role relative z-10 mt-3 lg:mt-0 lg:mb-6 text-accent text-xs uppercase tracking-widest opacity-0">{{hero.subtitle}}</p>
+              <h1 class="hero-title relative z-10 order-2 lg:order-none opacity-0">
                 <span class="hero-line"><span class="hero-line-inner">Tomáš</span></span>
                 <span class="hero-line"><span class="hero-line-inner">Štveráček</span></span>
               </h1>
@@ -125,14 +126,14 @@
 
           <div class="hero-marquee-wrap w-full overflow-hidden border-t border-muted/20 py-5 sm:py-6 opacity-0" aria-hidden="true">
             <div class="hero-marquee flex w-max will-change-transform">
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
-              <span class="hero-marquee-text">{{hero.subtitle}} —</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
+              <span class="hero-marquee-text">{{hero.services}} ·</span>
             </div>
           </div>
         </section>

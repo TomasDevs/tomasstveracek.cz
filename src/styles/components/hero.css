@@ -26,7 +26,7 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding-right: clamp(2rem, 4vw, 4rem);
+  padding-right: 0.45em; /* matches a tracked space so the "·" rhythm stays even across items */
   color: var(--color-muted);
 }
 

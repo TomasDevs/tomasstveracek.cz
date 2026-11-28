@@ -22,6 +22,7 @@ export function initHero() {
   const portrait = document.querySelector('.hero-portrait')
   const intro = document.querySelector('.hero-intro')
   const status = document.querySelector('.hero-status')
+  const role = document.querySelector('.hero-role')
   const heroContent = document.querySelector('.hero-content')
 
   if (!hero || !marquee) return
@@ -61,8 +62,18 @@ export function initHero() {
   if (portrait) gsap.set(portrait, { opacity: 0, y: 40 })
   if (intro) gsap.set(intro, { opacity: 0, y: 20 })
   if (status) gsap.set(status, { opacity: 0, y: 12 })
+  if (role) gsap.set(role, { opacity: 0, y: 10 })
 
   const tl = gsap.timeline({ delay: 0.1 })
+
+  if (role) {
+    tl.to(role, {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: 'power3.out',
+    }, 0)
+  }
 
   if (lines.length) {
     tl.to(lines, {
